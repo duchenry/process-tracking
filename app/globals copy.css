@@ -1,0 +1,395 @@
+:root {
+  color-scheme: dark;
+  --background: #04110f;
+  --surface: #0b1b19;
+  --border: #235146;
+  --text: #effcf7;
+  --muted: #a0bab0;
+  --accent: #73edbb;
+  --loss: #ff929d;
+  --radius: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 36% 0%, #113b31 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 100%, #102d26 0%, transparent 48%),
+    var(--background);
+  color: var(--text);
+  font-family: var(--font-sans, system-ui), sans-serif;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-areas: "main history";
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  width: min(calc(100% - 2rem), 82rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 7vh, 5rem);
+}
+
+.dashboard > .dashboard-main {
+  display: grid;
+  grid-area: main;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.dashboard > .day-history {
+  grid-area: history;
+}
+
+.dashboard-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  min-height: 29rem;
+}
+
+.daily-summary {
+  min-width: 0;
+}
+
+.daily-summary h1,
+.day-history h2,
+.session-form h2 {
+  margin: 0 0 0.75rem;
+}
+
+.daily-total {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(2.65rem, 6.8vw, 6.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.daily-total[data-tone="loss"],
+.history-amount[data-tone="loss"] {
+  color: var(--loss);
+}
+
+.daily-target,
+.daily-caption {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+}
+
+.daily-target {
+  font-size: clamp(1.15rem, 2.4vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-form,
+.day-history {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #102521, var(--surface));
+  box-shadow: 0 20px 45px #0004;
+}
+
+.session-form label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.session-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.session-input {
+  appearance: none;
+  flex: 1 1 10rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--text);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-input::placeholder {
+  color: var(--muted);
+}
+
+.session-submit {
+  appearance: none;
+  min-height: 3rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid #a5fbd7;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #a5fbd7, #50d9a6);
+  color: #062319;
+  font-weight: 700;
+}
+
+.session-submit:hover:not(:disabled) {
+  background: #a5fbd7;
+}
+
+.form-error {
+  margin: 0.65rem 0 0;
+  color: var(--loss);
+}
+
+.day-history .history-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-day {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--text);
+  text-align: start;
+}
+
+.history-day:hover,
+.history-day[aria-pressed="true"] {
+  border-color: #438673;
+  background: #14312b;
+}
+
+.history-amount {
+  color: var(--accent);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-empty {
+  color: var(--muted);
+}
+
+/* The progress component supplies --level as a percentage from 0% to 100%. */
+.progress-tube {
+  --tube-width: clamp(4.25rem, 10vw, 8rem);
+  --tube-height: clamp(18rem, 44vh, 28rem);
+  --tube-radius: clamp(1.4rem, 3vw, 2.65rem);
+  --level: 0%;
+  --liquid-motion: 600ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  position: relative;
+  isolation: isolate;
+  width: calc(var(--tube-width) + 4rem);
+  padding-block: 1rem 1.7rem;
+}
+
+.tube-glass {
+  position: relative;
+  isolation: isolate;
+  width: var(--tube-width);
+  height: var(--tube-height);
+  overflow: hidden;
+  border: 1px solid #a1f6d6cc;
+  border-radius: var(--tube-radius);
+  background:
+    radial-gradient(ellipse at 50% 98%, #63f6bd66, transparent 28%),
+    linear-gradient(90deg, #76e8c449, #0e2a22 32%, #081d18 65%, #52c69a45);
+  box-shadow:
+    inset 0 0 13px #a5ffe166,
+    0 0 28px #55e7ae44,
+    0 24px 38px #0009;
+}
+
+.tube-glass::before {
+  position: absolute;
+  inset: 0.3rem 14% auto;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ddfff2d9, transparent 72%);
+  content: "";
+}
+
+.tube-glass::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0.45rem 0.55rem;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e1fff5d9, #b0ffdf38 9%, transparent 22%, transparent 82%, #8df5cb3d);
+  content: "";
+  pointer-events: none;
+}
+
+.tube-liquid {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--level);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 27% 62%, transparent 0 3px, #bcffe585 4px, transparent 5px),
+    radial-gradient(circle at 73% 32%, transparent 0 2px, #bcffe599 3px, transparent 4px),
+    radial-gradient(circle at 62% 79%, #bcffe582 0 1px, transparent 2px),
+    radial-gradient(ellipse at 48% 93%, #a3fbd4b3, transparent 53%),
+    linear-gradient(90deg, #26c28e, #087e61 58%, #1ad9a0);
+  box-shadow: inset 0 -6px 18px #8ef2c34f;
+  transition: height var(--liquid-motion);
+}
+
+.tube-liquid::before,
+.tube-liquid::after {
+  position: absolute;
+  top: 0.1rem;
+  left: -40%;
+  width: 180%;
+  height: 1.1rem;
+  border: 1px solid #bcffe5c9;
+  border-radius: 47%;
+  background: #95ffd257;
+  box-shadow: 0 0 0.9rem #8effc5ad;
+  content: "";
+  animation: tube-ripple 4.5s ease-in-out infinite alternate;
+}
+
+.tube-liquid::after {
+  top: 0.4rem;
+  opacity: 0.5;
+  animation-delay: -2s;
+  animation-direction: alternate-reverse;
+}
+
+.tube-scale {
+  position: absolute;
+  top: 1rem;
+  bottom: 1.7rem;
+  left: calc(var(--tube-width) + 0.45rem);
+  width: 0.8rem;
+  background: repeating-linear-gradient(to top, #7ce8bc87 0 1px, transparent 1px 10%);
+  pointer-events: none;
+}
+
+.tube-level {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(0.85rem, var(--level), calc(100% - 0.85rem));
+  left: 0.2rem;
+  min-width: 3.25rem;
+  padding: 0.3rem 0.4rem;
+  transform: translateY(50%);
+  border: 1px solid #67c9a6;
+  border-radius: 0.5rem;
+  background: #10342c;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: bottom var(--liquid-motion);
+}
+
+.progress-tube::after {
+  position: absolute;
+  z-index: -1;
+  bottom: 0.75rem;
+  left: 0;
+  width: var(--tube-width);
+  height: 1.7rem;
+  transform: scaleX(1.24);
+  border: 1px solid #5aebaf85;
+  border-radius: 50%;
+  background: #50daa645;
+  box-shadow: 0 0 30px #39e9a976;
+  content: "";
+}
+
+.progress-tube[data-tone="loss"]::after {
+  border-color: #ff929d80;
+  background: #bb455e49;
+  box-shadow: 0 0 24px #bb455e60;
+}
+
+@keyframes tube-ripple {
+  from {
+    transform: translateX(-7%) rotate(-6deg);
+  }
+
+  to {
+    transform: translateX(7%) rotate(6deg);
+  }
+}
+
+@media (max-width: 56rem) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "main"
+      "history";
+  }
+
+  .dashboard-hero {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .dashboard-hero {
+    gap: 0.6rem;
+  }
+
+  .progress-tube {
+    --tube-height: 15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tube-liquid,
+  .tube-level {
+    transition: none;
+  }
+
+  .tube-liquid::before,
+  .tube-liquid::after {
+    animation: none;
+  }
+}
