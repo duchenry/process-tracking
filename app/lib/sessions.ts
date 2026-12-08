@@ -1,4 +1,4 @@
-export const DAILY_TARGET_CENTS = 3000;
+export const DAILY_TARGET_CENTS = 4000;
 
 const STORAGE_KEY = "process-tracking:sessions:v1";
 const DAY_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
